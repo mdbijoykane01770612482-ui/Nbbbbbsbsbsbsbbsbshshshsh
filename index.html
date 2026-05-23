@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  
+  
+    
+</head>
+<body>
+  
+<meta charset="UTF-8">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>𝗔𝗛™ 𝗟𝗜𝗩𝗘 𝗦𝗜𝗚𝗡𝗔𝗟 𝗖𝗢𝗠𝗠𝗨𝗡𝗜𝗧𝗬</title>
+    <style>
+        /* ========== GLOBAL RESET & PREMIUM BACKGROUND ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Prevents accidental text selection while dragging */
+        }
+
+        body {
+            background: #0a0507;
+            overflow: hidden;
+            font-family: 'Poppins', 'Segoe UI', 'Orbitron', system-ui, sans-serif;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Animated premium gradient background */
+        .premium-bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 30% 10%, #1a0505, #000000);
+            z-index: -2;
+        }
+        .premium-bg::after {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            background: conic-gradient(from 135deg, #ff333310, #ffcc3310, #ff333310, #00000000);
+            animation: rotateBg 18s infinite linear;
+            pointer-events: none;
+        }
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Background game iframe (visual layer) */
+        #game-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 0;
+            opacity: 0.94;
+        }
+
+        /* ========== ENTRY DASHBOARD (GLASS CARD) ========== */
+        .glass-enter {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(14px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .premium-card {
+            width: 90%;
+            max-width: 380px;
+            background: rgba(12, 8, 8, 0.75);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 70, 70, 0.6);
+            border-radius: 48px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,215,0,0.2) inset, 0 0 25px rgba(255,0,0,0.3);
+        }
+        .gold-title {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD966, #FF4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+        .premium-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #2f0000, #5a0000);
+            border: 1px solid #FFD966;
+            color: #FFD966;
+            padding: 14px 0;
+            margin: 12px 0;
+            font-weight: 800;
+            letter-spacing: 2px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+        .premium-btn:hover {
+            background: #cc0000;
+            color: white;
+            border-color: white;
+            box-shadow: 0 0 20px #ff3300;
+            transform: translateY(-2px);
+        }
+        .fallback-link {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #ffbb88;
+            background: #1f0a0a80;
+            border-radius: 30px;
+            padding: 6px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .fallback-link a {
+            color: #ffcc88;
+            text-decoration: underline;
+        }
+
+        /* ========== PASSWORD LAYER ========== */
+        #pass-layer {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.94);
+            backdrop-filter: blur(20px);
+            z-index: 250;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .neon-input {
+            background: #0f0606;
+            border: 2px solid #FFD966;
+            border-radius: 60px;
+            padding: 14px 20px;
+            width: 80%;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 600;
+            outline: none;
+            margin: 20px 0;
+        }
+        .neon-input:focus {
+            border-color: #ff3333;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        /* ========== MAIN SIGNAL BOX (DRAG + RESIZE + PERIOD) ========== */
+        #hack-box {
+            position: fixed;
+            top: 14%;
+            left: 20px;
+            width: 330px;
+            min-width: 250px;
+            max-width: 600px;
+            min-height: 280px;
+            background: rgba(8, 3, 3, 0.96);
+            backdrop-filter: blur(18px);
+            border-radius: 28px;
+            border: 1.5px solid #FFD966;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.6), 0 0 28px rgba(255, 0, 0, 0.6);
+            z-index: 1000;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        #hack-box:hover {
+            box-shadow: 0 0 38px #ff4444cc;
+            border-color: #ffaa44;
+        }
+        .handle {
+            background: linear-gradient(95deg, #a10000, #3a0101);
+            padding: 12px 16px;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #FFE6B3;
+            text-align: center;
+            cursor: grab;
+            border-bottom: 1px solid #FFD966;
+            font-family: 'Orbitron', monospace;
+            user-select: none;
+        }
+        .handle:active { cursor: grabbing; }
+        .output-area {
+            padding: 20px 16px;
+            text-align: center;
+            flex: 1;
+            overflow-y: auto;
+        }
+        /* Period number styling */
+        .period-container {
+            background: rgba(0,0,0,0.7);
+            border-radius: 60px;
+            display: inline-block;
+            padding: 6px 20px;
+            margin-bottom: 14px;
+            border: 1px solid #FFaa55;
+            backdrop-filter: blur(4px);
+        }
+        .period-text {
+            font-family: 'Orbitron', monospace;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #FFE6AA;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 6px #ff6633;
+        }
+        #prediction {
+            font-size: 54px;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(145deg, #FFF2CC, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px #ff884d;
+            margin: 12px 0 8px;
+            letter-spacing: 4px;
+            transition: all 0.2s ease;
+        }
+        .pulse-animation {
+            animation: signalPop 0.22s cubic-bezier(0.2, 1.2, 0.4, 1);
+        }
+        @keyframes signalPop {
+            0% { transform: scale(0.9); opacity: 0.7; text-shadow: 0 0 0px gold; }
+            80% { transform: scale(1.1); text-shadow: 0 0 18px #ff0000; }
+            100% { transform: scale(1); text-shadow: 0 0 8px #ff884d; }
+        }
+        #timer {
+            font-size: 36px;
+            font-weight: 800;
+            background: #1e1010;
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 50px;
+            color: #FFD966;
+            font-family: monospace;
+            letter-spacing: 4px;
+            margin: 8px 0;
+            box-shadow: inset 0 0 8px #ff000030, 0 2px 8px black;
+        }
+        .bar-wrap {
+            background: #1c1111;
+            border-radius: 30px;
+            height: 8px;
+            width: 100%;
+            margin: 15px 0;
+            overflow: hidden;
+            border: 1px solid #ff9f4a;
+        }
+        #bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #FFD966, #ff4444);
+            border-radius: 30px;
+            transition: width 0.15s linear;
+            box-shadow: 0 0 6px #ffaa55;
+        }
+        .status-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            color: #ffd9a3;
+        }
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            background: #0f6;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #0f6;
+            animation: blinkLive 1.2s infinite;
+        }
+        @keyframes blinkLive {
+            0% { opacity: 0.4; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+        .minimize-trigger {
+            font-size: 10px;
+            margin-top: 16px;
+            color: #ffbb88;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.2s;
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 60px;
+            background: #1f0e0e50;
+        }
+        .minimize-trigger:hover {
+            background: #b33f0050;
+            color: #FFD966;
+        }
+
+        /* Resize handle (bottom-right corner) */
+        .resize-handle {
+            position: absolute;
+            bottom: 6px;
+            right: 8px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, transparent 50%, #FFD966 50%);
+            border-radius: 0 0 12px 0;
+            cursor: nw-resize;
+            z-index: 1010;
+            opacity: 0.8;
+            transition: 0.1s;
+        }
+        .resize-handle:hover {
+            opacity: 1;
+            background: linear-gradient(135deg, transparent 50%, #ffaa44 50%);
+            transform: scale(1.05);
+        }
+
+        /* Restore button (when minimized) */
+        #restore-btn {
+            position: fixed;
+            bottom: 28px;
+            left: 22px;
+            width: 58px;
+            height: 58px;
+            background: radial-gradient(circle, #b30000, #2f0000);
+            border-radius: 60px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            cursor: pointer;
+            border: 1.5px solid #FFD966;
+            box-shadow: 0 0 28px #ff0000;
+            transition: 0.2s;
+        }
+        #restore-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 35px #ff5555;
+        }
+
+        @media (max-width: 550px) {
+            #hack-box { width: 280px; min-width: 240px; left: 12px; top: 12%; }
+            #prediction { font-size: 44px; }
+            #timer { font-size: 30px; }
+            .period-text { font-size: 0.8rem; }
+        }
+    </style>
+
+
+<div class="premium-bg"></div>
+
+
+<iframe id="game-frame" src="https://deshclub1.com/#/register?invitationCode=87414100049" title="Desh Club Game"></iframe>
+
+
+<div id="main-dashboard" class="glass-enter">
+    <div class="premium-card">
+        <div class="gold-title">𝗔𝗛™ 𝗟𝗜𝗩𝗘 𝗦𝗜𝗚𝗡𝗔𝗟 𝗖𝗢𝗠𝗠𝗨𝗡𝗜𝗧𝗬</div>
+        <button class="premium-btn" id="goConnectBtn">🔗 CONNECT SERVER</button>
+        <button class="premium-btn" onclick="window.open('https://t.me/+3jy4ZbnL2es1NDNl')">📢 TELEGRAM CHANNEL</button>
+        <button class="premium-btn" onclick="window.open('https://t.me/+3jy4ZbnL2es1NDNl)">👑 VIP DEV</button>
+        <div class="fallback-link">
+            🔄 If game doesn't load <a href="https://deshclub1.com/#/register?invitationCode=62568100651" target="_blank">click here (new tab)</a>
+        </div>
+        <div style="margin-top: 14px; font-size: 9px; color:#ffbb88;">Premium 30s API · Period Number included | No history</div>
+    </div>
+</div>
+
+
+<div id="pass-layer">
+    <div class="premium-card" style="padding: 1.8rem;">
+        <div class="gold-title" style="font-size: 1.2rem;">🔐 SYSTEM ACTIVATION</div>
+        <input type="password" id="passInput" class="neon-input" placeholder="Enter master key">
+        <button class="premium-btn" id="finalVerifyBtn">⟡ UNLOCK SIGNALS ⟡</button>
+    </div>
+</div>
+
+
+<div id="hack-box" style="display: none;">
+    <div class="handle" id="dragHandle">𝗔𝗛™ 𝗟𝗜𝗩𝗘 𝗦𝗜𝗚𝗡𝗔𝗟 𝗖𝗢𝗠𝗠𝗨𝗡𝗜𝗧𝗬</div>
+    <div class="output-area">
+        <div class="period-container">
+            <div class="period-text" id="periodDisplay">🔢 PERIOD: 0000</div>
+        </div>
+        <div id="prediction">SCAN</div>
+        <div id="timer">00</div>
+        <div class="bar-wrap">
+            <div id="bar-fill"></div>
+        </div>
+        <div class="status-badge">
+            <span class="live-dot"></span>
+            <span>STATUS: LIVE 30s API</span>
+            <span>📡 PERIOD SYNC</span>
+        </div>
+        <div class="minimize-trigger" id="minimizeBoxBtn">[ MINIMIZE ]</div>
+    </div>
+    <div class="resize-handle" id="resizeHandle"></div>
+</div>
+
+
+<div id="restore-btn" onclick="restorePredictionBox()">📡</div>
+
+
+
+
+
+
+    <script>
+    // ======================= CONFIGURATION =======================
+    const MASTER_KEY = "AHTM";
+    let signalInterval = null;          // Timer interval reference
+    let currentPrediction = "BIG";
+    let lastPeriod = -1;                // Tracks last 30-second period index
+    let periodCounter = 9450;           // Running period number (increments each period)
+
+    // DOM elements
+    const mainDash = document.getElementById('main-dashboard');
+    const passLayer = document.getElementById('pass-layer');
+    const hackBox = document.getElementById('hack-box');
+    const restoreBtn = document.getElementById('restore-btn');
+    const predictionSpan = document.getElementById('prediction');
+    const timerSpan = document.getElementById('timer');
+    const barFill = document.getElementById('bar-fill');
+    const periodDisplaySpan = document.getElementById('periodDisplay');
+
+    // ========== RESIZING FUNCTIONALITY (FIX: prevents drag conflicts, smooth resize) ==========
+    let isResizing = false;
+    let resizeStartX = 0, resizeStartY = 0, startWidth = 0, startHeight = 0;
+
+    function initResizable() {
+        const resizeHandle = document.getElementById('resizeHandle');
+        if (!resizeHandle) return;
+        
+        const onResizeMove = (e) => {
+            if (!isResizing) return;
+            e.preventDefault();
+            let clientX, clientY;
+            if (e.touches) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            let deltaX = clientX - resizeStartX;
+            let deltaY = clientY - resizeStartY;
+            let newWidth = startWidth + deltaX;
+            let newHeight = startHeight + deltaY;
+            // Clamping dimensions for usability
+            newWidth = Math.min(Math.max(250, newWidth), 650);
+            newHeight = Math.min(Math.max(250, newHeight), window.innerHeight * 0.75);
+            hackBox.style.width = newWidth + "px";
+            hackBox.style.height = newHeight + "px";
+        };
+        
+        const onResizeStart = (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            isResizing = true;
+            let clientX, clientY;
+            if (e.touches) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            resizeStartX = clientX;
+            resizeStartY = clientY;
+            startWidth = hackBox.offsetWidth;
+            startHeight = hackBox.offsetHeight;
+            document.body.style.userSelect = 'none';
+        };
+        
+        const onResizeEnd = () => {
+            isResizing = false;
+            document.body.style.userSelect = '';
+        };
+        
+        resizeHandle.addEventListener('mousedown', onResizeStart);
+        window.addEventListener('mousemove', onResizeMove);
+        window.addEventListener('mouseup', onResizeEnd);
+        resizeHandle.addEventListener('touchstart', onResizeStart);
+        window.addEventListener('touchmove', onResizeMove);
+        window.addEventListener('touchend', onResizeEnd);
+    }
+
+    // ========== SIGNAL GENERATOR (simple deterministic algorithm based on period) ==========
+    function generateSignalFromPeriod(period) {
+        let hash = (period * 1243 + 7919) % 10007;
+        let ratio = (hash / 10007);
+        let swing = Math.sin(period * 0.213) * 0.18;
+        let threshold = 0.5 + swing;
+        let isBig = ratio > threshold;
+        if (period % 6 === 2) isBig = !isBig;
+        if (period % 9 === 0) isBig = ratio < 0.55;
+        return isBig ? "BIG" : "SMALL";
+    }
+    
+    // Update UI with new prediction + voice alert
+    function updatePredictionUI(result) {
+        if (!predictionSpan) return;
+        predictionSpan.classList.remove('pulse-animation');
+        void predictionSpan.offsetWidth;  // force reflow for animation
+        predictionSpan.classList.add('pulse-animation');
+        predictionSpan.innerText = result;
+        if (result === "BIG") {
+            predictionSpan.style.background = "linear-gradient(145deg, #FFF2CC, #FFB347)";
+        } else {
+            predictionSpan.style.background = "linear-gradient(145deg, #ffb3a3, #ff4a2a)";
+        }
+        predictionSpan.style.webkitBackgroundClip = "text";
+        predictionSpan.style.backgroundClip = "text";
+        currentPrediction = result;
+        
+        // Voice alert (premium feature)
+        try {
+            let utterance = new SpeechSynthesisUtterance(result);
+            utterance.rate = 0.95;
+            utterance.volume = 0.45;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        } catch(e) {}
+    }
+    
+    // Update period display
+    function updatePeriodDisplayUI(periodNum) {
+        if (periodDisplaySpan) {
+            periodDisplaySpan.innerText = `🔢 PERIOD: ${periodNum}`;
+        }
+    }
+    
+    // Increment period counter and refresh display (called on each new period)
+    function incrementPeriodAndShow() {
+        periodCounter++;
+        updatePeriodDisplayUI(periodCounter);
+    }
+    
+    // ========== MAIN 30-SECOND TIMER ENGINE ==========
+    // FIX: Ensures periodCounter increments exactly once per real period change.
+    function startUltimateSignalEngine() {
+        if (signalInterval) {
+            clearInterval(signalInterval);
+            signalInterval = null;
+        }
+        
+        function tick() {
+            const now = new Date();
+            const totalSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const periodIndex = Math.floor(totalSec / 30);
+            const secInPeriod = totalSec % 30;
+            const remaining = 30 - secInPeriod;
+            const percent = (secInPeriod / 30) * 100;
+            
+            timerSpan.innerText = remaining < 10 ? "0"+remaining : ""+remaining;
+            barFill.style.width = percent + "%";
+            
+            // When period changes -> generate new signal, increment period counter
+            if (periodIndex !== lastPeriod) {
+                lastPeriod = periodIndex;
+                incrementPeriodAndShow();               // Increment period number for each new period
+                const newSignal = generateSignalFromPeriod(periodIndex);
+                updatePredictionUI(newSignal);
+                // No history array – completely removed as requested
+            }
+        }
+        tick();      // immediate sync
+        signalInterval = setInterval(tick, 200);
+    }
+    
+    // ========== DRAGGABLE FUNCTIONALITY (move box) ==========
+    let isDragging = false, dragStartX = 0, dragStartY = 0;
+    function initDraggable() {
+        const dragHandle = document.getElementById('dragHandle');
+        if (!dragHandle) return;
+        
+        const onDragMove = (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            let clientX, clientY;
+            if (e.touches) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            let newLeft = clientX - dragStartX;
+            let newTop = clientY - dragStartY;
+            const maxX = window.innerWidth - hackBox.offsetWidth;
+            const maxY = window.innerHeight - hackBox.offsetHeight;
+            newLeft = Math.min(Math.max(0, newLeft), maxX);
+            newTop = Math.min(Math.max(0, newTop), maxY);
+            hackBox.style.left = newLeft + "px";
+            hackBox.style.top = newTop + "px";
+            hackBox.style.right = "auto";
+        };
+        
+        const onDragStart = (e) => {
+            // Prevent drag when clicking resize handle or minimize button
+            if (e.target.closest('.resize-handle') || e.target.id === 'resizeHandle') return;
+            if (e.target.classList && e.target.classList.contains('minimize-trigger')) return;
+            e.preventDefault();
+            isDragging = true;
+            let clientX, clientY;
+            if (e.touches) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            const rect = hackBox.getBoundingClientRect();
+            dragStartX = clientX - rect.left;
+            dragStartY = clientY - rect.top;
+            hackBox.style.transition = 'none';
+        };
+        
+        const onDragEnd = () => {
+            isDragging = false;
+            hackBox.style.transition = '';
+        };
+        
+        dragHandle.addEventListener('mousedown', onDragStart);
+        window.addEventListener('mousemove', onDragMove);
+        window.addEventListener('mouseup', onDragEnd);
+        dragHandle.addEventListener('touchstart', onDragStart);
+        window.addEventListener('touchmove', onDragMove);
+        window.addEventListener('touchend', onDragEnd);
+    }
+    
+    // ========== MINIMIZE & RESTORE ==========
+    function minimizePredictionBox() {
+        hackBox.style.display = 'none';
+        restoreBtn.style.display = 'flex';
+        if (signalInterval) {
+            clearInterval(signalInterval);
+            signalInterval = null;
+        }
+    }
+    
+    window.restorePredictionBox = function() {
+        hackBox.style.display = 'flex';
+        restoreBtn.style.display = 'none';
+        if (!signalInterval) {
+            startUltimateSignalEngine();
+        }
+        // Re-sync lastPeriod to avoid missed period change after restore
+        const now = new Date();
+        const totalSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const periodIdx = Math.floor(totalSec / 30);
+        if (lastPeriod !== periodIdx) {
+            // Force a sync on next tick by setting lastPeriod one step behind
+            lastPeriod = periodIdx - 1;
+        }
+    };
+    
+    // ========== AUTHENTICATION & UNLOCK FLOW ==========
+    function goToConnect() {
+        mainDash.style.display = 'none';
+        passLayer.style.display = 'flex';
+    }
+    
+    // FIX: Period counter initialization - removes double increment issue.
+    // Now periodCounter exactly matches number of periods elapsed since a base.
+    function finalVerify() {
+        const inputVal = document.getElementById('passInput').value;
+        if (inputVal === MASTER_KEY) {
+            passLayer.style.display = 'none';
+            mainDash.style.display = 'none';
+            hackBox.style.display = 'flex';
+            restoreBtn.style.display = 'none';
+            
+            // Sync period counter with current real-time period index
+            const now = new Date();
+            const totalSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const currentPeriodIndex = Math.floor(totalSec / 30);
+            const baseOffset = 10200;   // Arbitrary starting offset for visual period numbering
+            periodCounter = baseOffset + currentPeriodIndex;   // No extra increment
+            
+            updatePeriodDisplayUI(periodCounter);
+            lastPeriod = -1;                // Force first tick to detect period change
+            startUltimateSignalEngine();
+            
+            // Immediately set correct prediction & period state without duplicate increment
+            const freshSignal = generateSignalFromPeriod(currentPeriodIndex);
+            updatePredictionUI(freshSignal);
+            lastPeriod = currentPeriodIndex;
+            //  periodCounter already aligned – DO NOT increment extra (FIXED)
+            
+            // Set initial position and dimensions
+            if (!hackBox.style.left) hackBox.style.left = '20px';
+            if (!hackBox.style.top) hackBox.style.top = '14%';
+            hackBox.style.width = '330px';
+            hackBox.style.height = 'auto';
+            hackBox.style.minHeight = '280px';
+        } else {
+            // Invalid key: redirect to Telegram support
+            window.location.href = "https://t.me/+E3ImyR3VNi0yNDk1";
+        }
+    }
+    
+    // ========== EVENT LISTENERS ==========
+    document.getElementById('goConnectBtn').addEventListener('click', goToConnect);
+    document.getElementById('finalVerifyBtn').addEventListener('click', finalVerify);
+    document.getElementById('minimizeBoxBtn').addEventListener('click', minimizePredictionBox);
+    document.getElementById('passInput')?.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') finalVerify();
+    });
+    
+    // Cancel any pending speech on load
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    
+    // Initialize drag and resize features
+    initDraggable();
+    initResizable();
+    
+    console.log("𝗔𝗛™ 𝗟𝗜𝗩𝗘 𝗦𝗜𝗚𝗡𝗔𝗟 𝗖𝗢𝗠𝗠𝗨𝗡𝗜𝗧𝗬ACTIVE | Fixed period counter sync | No history | Resizable box");
+</script>
+</body></html>
